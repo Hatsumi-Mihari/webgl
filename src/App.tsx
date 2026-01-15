@@ -1,25 +1,23 @@
-import React from 'react';
-import logo from './logo.svg';
+import React, {useState} from 'react';
 import './App.css';
+import { Provider } from "react-redux";
+import { store } from "./store";
+import Canvas from "./components/CanvasGL/Canvas";
+import DebugerGL from "./components/CanvasGL/DebugerGL";
+import ButtonT from "./components/CanvasGL/button_T";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+      <Provider store={store}>
+        <div className="App">
+            <style>
+                @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+            </style>
+            <Canvas />
+            <DebugerGL />
+            <ButtonT />
+        </div>
+      </Provider>
   );
 }
 
